@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer & Countdown Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app-container">
+        <section id="view-home" class="view active">
+            <h1 class="app-title">Selecciona un modo</h1>
+            <div class="menu-cards">
+                <button class="card-btn" id="btn-nav-stopwatch">
+                    <div class="icon up-icon">↑</div>
+                    <h2>Cronómetro</h2>
+                    <p>Cuenta hacia adelante</p>
+                </button>
+                <button class="card-btn" id="btn-nav-countdown">
+                    <div class="icon down-icon">↓</div>
+                    <h2>Cuenta Atrás</h2>
+                    <p>Temporizador personalizado</p>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-stopwatch" class="view">
+            <header class="view-header">
+                <button class="back-btn" data-target="view-home">← Volver</button>
+                <h2>Cronómetro</h2>
+            </header>
+            
+            <div class="display-container">
+                <div class="time-display" id="stopwatch-display">
+                    <span class="main-time">00:00:00</span><span class="ms">.000</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="sw-start-pause">Iniciar</button>
+                <button class="btn btn-secondary" id="sw-clear">Limpiar</button>
+            </div>
+        </section>
+
+        <section id="view-countdown" class="view">
+            <header class="view-header">
+                <button class="back-btn" data-target="view-home">← Volver</button>
+                <h2>Cuenta Atrás</h2>
+            </header>
+
+            <div class="timer-inputs-container" id="countdown-setup">
+                <div class="timer-input-group">
+                    <input type="number" id="cd-input-h" min="0" max="99" value="00">
+                    <label>h</label>
+                </div>
+                <div class="timer-separator">:</div>
+                <div class="timer-input-group">
+                    <input type="number" id="cd-input-m" min="0" max="59" value="00">
+                    <label>m</label>
+                </div>
+                <div class="timer-separator">:</div>
+                <div class="timer-input-group">
+                    <input type="number" id="cd-input-s" min="0" max="59" value="00">
+                    <label>s</label>
+                </div>
+            </div>
+
+            <div class="display-container hidden" id="countdown-running-display">
+                <div class="time-display" id="countdown-display">
+                    <span class="main-time">00:00:00</span>
+                </div>
+            </div>
+
+            <div class="controls" id="countdown-controls">
+                <button class="btn btn-primary" id="cd-start-pause">Iniciar</button>
+                <button class="btn btn-secondary" id="cd-clear">Cancelar</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

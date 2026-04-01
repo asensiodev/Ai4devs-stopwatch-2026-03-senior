@@ -1,0 +1,174 @@
+:root {
+    --bg-color: #0f172a; 
+    --surface-color: #1e293b; 
+    --surface-hover: #334155; 
+    --text-primary: #f8fafc; 
+    --text-secondary: #94a3b8; 
+    
+    --primary-color: #3b82f6; 
+    --primary-hover: #2563eb; 
+    --success-color: #10b981; 
+    --success-hover: #059669; 
+    --danger-color: #ef4444; 
+    --danger-hover: #dc2626; 
+    
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--surface-color);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    min-height: 600px;
+}
+
+.view {
+    display: none;
+    padding: 2rem;
+    flex-direction: column;
+    height: 100%;
+    min-height: 600px;
+}
+
+.view.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-title { text-align: center; margin-bottom: 2rem; font-size: 1.5rem; font-weight: 600; }
+.view-header { display: flex; align-items: center; margin-bottom: 2rem; position: relative; }
+.view-header h2 { flex-grow: 1; text-align: center; font-size: 1.25rem; }
+.back-btn { position: absolute; left: 0; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1rem; padding: 0.5rem; transition: color 0.2s; }
+.back-btn:hover { color: var(--text-primary); }
+
+.menu-cards { display: flex; flex-direction: column; gap: 1rem; }
+.card-btn { background-color: var(--bg-color); border: 2px solid transparent; border-radius: 16px; padding: 2rem; text-align: center; color: var(--text-primary); cursor: pointer; transition: all 0.2s; }
+.card-btn:hover { border-color: var(--primary-color); transform: translateY(-2px); }
+.card-btn .icon { font-size: 3rem; margin-bottom: 1rem; }
+.card-btn .up-icon { color: var(--success-color); }
+.card-btn .down-icon { color: var(--danger-color); }
+.card-btn h2 { margin-bottom: 0.5rem; }
+.card-btn p { color: var(--text-secondary); font-size: 0.875rem; }
+
+/* Display del Tiempo Mejorado (Anti-flicker) */
+.display-container {
+    background-color: var(--bg-color);
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.display-container.hidden { display: none; }
+
+.time-display {
+    font-family: var(--font-mono);
+    font-size: 3.5rem;
+    font-weight: 500;
+    letter-spacing: -2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.time-display .main-time {
+    text-align: right;
+}
+
+.time-display .ms {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    width: 80px; /* Ancho fijo para evitar temblores */
+    text-align: left;
+}
+
+/* Inputs Cuenta Atrás UX */
+.timer-inputs-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    border-radius: 16px;
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+    gap: 0.5rem;
+}
+
+.timer-inputs-container.hidden { display: none; }
+
+.timer-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-input-group input {
+    font-family: var(--font-mono);
+    font-size: 3.5rem;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    width: 80px;
+    text-align: center;
+    outline: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.timer-input-group input:focus { border-bottom: 2px solid var(--primary-color); }
+.timer-input-group label { color: var(--text-secondary); font-size: 1rem; margin-top: 0.5rem; }
+.timer-separator { font-size: 3.5rem; font-weight: 500; margin-bottom: 1.5rem; }
+
+/* Ocultar flechas nativas de los inputs numéricos */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+/* Controles (Botones) */
+.controls { display: flex; gap: 1rem; margin-top: auto; }
+.controls.hidden { display: none; }
+
+.btn {
+    flex: 1; padding: 1rem; border: none; border-radius: 12px; font-size: 1.1rem;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s; color: white;
+}
+
+.btn-primary { background-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-secondary { background-color: var(--surface-hover); }
+.btn-secondary:hover { background-color: #475569; }
+
+/* Corregido el alcance de btn-danger y btn-success para que afecte a todos los botones */
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-danger:hover { background-color: var(--danger-hover); }
+
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-success:hover { background-color: var(--success-hover); }
